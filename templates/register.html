@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>To-Doms: Register</title>
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+
+        <link href="/static/sign-in.css" rel="stylesheet">
+        <link href="/static/styles.css" rel="stylesheet">
+
+        <link href="/static/logo.ico" rel="icon">
+
+        <script src="/static/script.js"></script>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function(){
+                let checkbox = document.querySelector('#check');
+                let button = document.querySelector('#button1');
+                checkbox.addEventListener('change', function() {
+                    if (checkbox.checked) {
+                        button.disabled = false;
+                    }
+                    else {
+                        button.disabled = true;
+                    }
+                });
+            });
+        </script>
+
+    </head>
+    <body class="d-flex align-items-center py-4 bg-body-tertiary">
+
+    
+        <main class="form-signin w-100 m-auto">
+            <form action="/register" method="post">
+                <img class="mb-4" src="/static/logo.svg" alt="To-Doms logo" width="72" height="57">
+                <h1 class="h3 mb-3 fw-normal">Create account</h1>
+
+                <div class="form-floating">
+                    <input type="text" class="form-control" id="username" name="username" placeholder="Username">
+                    <label for="username">Username</label>
+                </div>
+                <div class="form-floating">
+                    <input type="password" class="form-control" id="password1" name="password" placeholder="Password">
+                    <label for="password1">Password</label>
+                </div>
+                <div class="form-floating">
+                    <input type="password" class="form-control" id="confirmation" name="confirmation" placeholder="Password">
+                    <label for="confirmation">Confirm password</label>
+                </div>
+
+                <div class="form-check text-start my-3">
+                    <input autocomplete="off" class="form-check-input" type="checkbox" value="i-am-not-robot" id="check">
+                    <label class="form-check-label" for="check">
+                        I am not robot
+                    </label>
+                </div>
+                <button class="btn btn-primary w-100 py-2" type="submit" id="button1" disabled>Sign in</button>
+                <p id="hyperlink"><a href="/login" class="link-secondary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">Already have an account</a></p>
+                <p class="mt-5 mb-3 text-body-secondary">© nFeen Inc. 2023</p>
+            </form>
+        </main>
+    
+
+</body>
+
+</html>

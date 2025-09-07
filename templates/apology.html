@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Apology
+{% endblock %}
+
+{% block main %}
+<main class="container-fluid py-5 text-center">
+    <h1>Error: {{ top }}</h1>
+    <h1>{{ bottom }}</h1>
+    <img alt="{{ top }}" class="border img-fluid" src="/static/apology.jpg" title="{{ top }}">
+</main>
+{% endblock %}

@@ -1,0 +1,46 @@
+.bold {
+    font-weight: bold;
+}
+
+.cascadia-code {
+    font-family: Sofia, Arial, sans-serif;
+}
+
+nav img {
+    margin-left: 50px;
+    width: 45px;
+}
+
+.navbar-brand {
+    margin-left: 15px;
+    font-size: xx-large;
+}
+
+#hyperlink {
+    margin-top: 10px;
+}
+
+.list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.list-item-button-borders {
+    border-top-right-radius: 0;
+    border-top-left-radius: 0;
+}
+
+.homepage-animation {
+    position: relative;
+    transform: translateY(-10px);
+    transition: all .5s ease;
+}
+
+#description-text {
+    margin-top: 0;
+    margin-bottom: 0;
+    max-height: 0px;
+    overflow-y: hidden;
+    margin-top: 0px;
+    transition: max-height .5s ease;
+}

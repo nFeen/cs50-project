@@ -1,0 +1,103 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    HomePage
+{% endblock %}
+
+{% block main %}
+<main id="whole-page" class="py-1 my-5 homepage-animation" style="min-height: 400px;">
+    <div class="text-center mb-4">
+        <h3 class="bold mb-4" style="font-family: 'Tilt Neon', sans-serif;">Today's To-Do's</h3>
+        <button type="button" class="btn btn-primary fw-bold text-uppercase border border-3" id="addButton" style="font-family: 'Tilt Neon', sans-serif;">Add a new to-do</button>
+    </div>
+    <div class="container border border-2 rounded-2 pb-3" style="width: 770px; padding-left: 13px;">
+        {% if focus_tasks|length != 0 %}
+            <p class="fw-bold fs-4 mx-4 mt-3" style="font-family: 'Tilt Neon', sans-serif; margin-bottom: -10px">Focus Items</p>
+            <ul class="list-group mx-auto py-3" style="width: 700px;">
+                {% for task in focus_tasks %}
+                    <li class="list-group-item list-item" style="transform-origin: .5em 50%; transition: transform .35s ease;">
+                        <div style="width: 530px;">
+                            <span style="background-color: #AAF0D1;">{{ task['task'] }}</span> 
+                            <button type="button" class="btn btn-link" id="description-button" data-taskname="{{ task['task'] }}" style="padding-bottom: 10px; color: #5D3FD3;">Give me a description</button>
+                            <p id="description-text" data-taskname="{{ task['task'] }}">{{ task['description'] }}</p>
+                        </div>
+                        <div class="border border-3 rounded-2" style="display: flex">
+                            <button type="button" class="btn btn-primary btn-sm fw-bold border-end" data-taskname="{{ task['task'] }}" id="completefocus-button" style="font-family: 'Tilt Neon', sans-serif; border-top-right-radius: 0; border-bottom-right-radius: 0;">
+                                <span>Complete</span>
+                            </button>
+                            <div class="btn-group border-start border-2">
+                                <button type="button" class="btn btn-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" style="border-top-left-radius: 0; border-bottom-left-radius: 0;"></button>
+                                <ul class="dropdown-menu">
+                                  <li><a class="dropdown-item" href="/homepage" data-taskname="{{ task['task'] }}" id="removefocus-button">Remove Focus Item</a></li>
+                                  <li><a class="dropdown-item" href="/update?task_update={{ task['task'] }}" id="update-button" data-taskname="{{ task['task'] }}">Update</a></li>
+                                  <li><a class="dropdown-item" href="/homepage" data-taskname="{{ task['task'] }}" id="deletefocus-button">Delete</a></li>
+                                  <li><hr class="dropdown-divider"></li>
+                                  <li><a class="dropdown-item" href="/create">Add New To-Do</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        <p class="fw-bold fs-4 mx-4 mt-3" style="font-family: 'Tilt Neon', sans-serif; margin-bottom: -10px">To-Do's</p>
+        <form action="/homepage" method="get">
+        {% if do_tasks|length != 0 %}
+            <ul class="list-group mx-auto py-3" style="width: 700px;">
+                {% for task in do_tasks %}
+                    <li class="list-group-item list-item">
+                        <span>{{ task['task'] }}</span>
+                        <div class="border border-3 rounded-2" style="display: flex">
+                            <button type="button" class="btn btn-primary btn-sm fw-bold border-end" data-taskname="{{ task['task'] }}" id="complete-button" style="font-family: 'Tilt Neon', sans-serif; border-top-right-radius: 0; border-bottom-right-radius: 0;">
+                                <span>Complete</span>
+                            </button>
+                            <div class="btn-group border-start border-2">
+                                <button type="button" class="btn btn-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" style="border-top-left-radius: 0; border-bottom-left-radius: 0;"></button>
+                                <ul class="dropdown-menu">
+                                  <li><a class="dropdown-item" href="/homepage" id="focus-button" data-taskname="{{ task['task'] }}">Add to Focus List</a></li>
+                                  <li><a class="dropdown-item" href="/update?task_update={{ task['task'] }}" id="update-button" data-taskname="{{ task ['task'] }}">Update</a></li>
+                                  <li><a class="dropdown-item" href="/homepage" id="delete-button" data-taskname="{{ task['task'] }}">Delete</a></li>
+                                  <li><hr class="dropdown-divider"></li>
+                                  <li><a class="dropdown-item" href="/create">Add New To-Do</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <ul class="list-group mx-auto py-3" style="width: 700px;">
+                <li class="list-group-item">You don't have current To-Do's</li>
+            </ul>
+        {% endif %}
+        </form>
+        <p class="fw-bold fs-4 mx-4 mt-3" style="font-family: 'Tilt Neon', sans-serif; margin-bottom: -10px">To-Did's</p>
+        <form action="/homepage" method="get">
+            {% if did_tasks|length != 0 %}
+                <ul class="list-group mx-auto py-3" style="width: 700px;">
+                    {% for task in did_tasks %}
+                        <li class="list-group-item list-item">
+                            <span class="text-muted text-decoration-line-through">{{ task['task'] }}</span>
+                            <div class="border border-3 rounded-2" style="display: flex">
+                                <button type="button" class="btn btn-outline-secondary btn-sm fw-bold border-end" data-taskname="{{ task['task'] }}" id="restore-button" style="font-family: 'Tilt Neon', sans-serif; border-top-right-radius: 0; border-bottom-right-radius: 0;">
+                                    <span>Restore</span>
+                                </button>
+                                <div class="btn-group border-start border-2">
+                                    <button type="button" class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" style="border-top-left-radius: 0; border-bottom-left-radius: 0;"></button>
+                                    <ul class="dropdown-menu">
+                                      <li><a class="dropdown-item" href="/homepage" id="deletedid-button" data-taskname="{{ task['task'] }}">Delete</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <ul class="list-group mx-auto py-3" style="width: 700px;">
+                    <li class="list-group-item">You don't have current To-Did's</li>
+                </ul>
+            {% endif %}
+        </form>
+    </div>
+</main>
+{% endblock %}

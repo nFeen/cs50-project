@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Create Task
+{% endblock %}
+
+{% block main %}
+<main class="px-4 py-5 my-5">
+    <div class="container">
+    <form action="/create" method="post" class="mx-auto py-3 border-bottom" style="width: 550px;">
+        <h5 class="h5 mb-3 py-3 fw-normal text-center border-bottom">New To-Do</h5>
+        <div class="mb-3">
+            <label for="task" class="form-label">Task</label>
+            <input type="text" class="form-control" id="task" name="task" placeholder="Do something important">
+        </div>
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-success" id="addButton">Add</button>
+    </form>
+    </div>
+</main>
+{% endblock %}
